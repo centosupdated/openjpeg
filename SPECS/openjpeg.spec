@@ -9,7 +9,7 @@
 
 Name:    openjpeg
 Version: 1.5.1
-Release: 5%{?dist}
+Release: 9%{?dist}
 Summary: JPEG 2000 command line tools
 
 License: BSD
@@ -38,6 +38,10 @@ Patch101: openjpeg-1.5-r2031.patch
 Patch102: openjpeg-1.5-r2032.patch
 # http://code.google.com/p/openjpeg/issues/detail?id=166
 Patch103: openjpeg-1.5-r2033.patch
+Patch104: openjpeg-CVE-2013-6045.patch
+Patch105: openjpeg-CVE-2013-6052.patch
+Patch106: openjpeg-CVE-2013-6053.patch
+Patch107: openjpeg-CVE-2013-1447.patch
 
 
 %if 0%{?cmake_build}
@@ -95,6 +99,10 @@ autoreconf -i -f
 %patch101 -p0 -b .r2031
 %patch102 -p0 -b .r2032
 %patch103 -p0 -b .r2033
+%patch104 -p1 -b .CVE-2013-6045
+%patch105 -p1 -b .CVE-2013-6052
+%patch106 -p1 -b .CVE-2013-6053
+%patch107 -p1 -b .CVE-2013-1447
 
 %build
 
@@ -181,6 +189,20 @@ make test -C %{_target_platform}
 
 
 %changelog
+* Tue Apr 08 2014 Petr Hracek <phracek@redhat.com> -1.5.1-9
+- Apply CVE-2013-1447 openjpeg: multiple denial of service flaws
+Resolves: #1038415
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.5.1-8
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.5.1-7
+- Mass rebuild 2013-12-27
+
+* Thu Dec 12 2013 Petr Hracek <phracek@redhat.com> - 1.5.1-6
+- Apply CVE-2013-6045, CVE-2013-6052, CVE-2013-6053
+Resolves: #1038415
+
 * Thu Feb 14 2013 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.5.1-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_19_Mass_Rebuild
 
