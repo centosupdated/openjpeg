@@ -9,7 +9,7 @@
 
 Name:    openjpeg
 Version: 1.5.1
-Release: 9%{?dist}
+Release: 10%{?dist}
 Summary: JPEG 2000 command line tools
 
 License: BSD
@@ -114,6 +114,7 @@ pushd %{_target_platform}
 %{cmake} \
   -DBUILD_DOC:BOOL=ON \
   -DBUILD_SHARED_LIBS:BOOL=ON \
+  -DBUILD_MJ2:BOOL=ON \
   %{?runcheck:-DBUILD_TESTING:BOOL=ON} \
   -DCMAKE_BUILD_TYPE=Release \
   -DOPENJPEG_INSTALL_LIB_DIR:PATH=%{_lib} \
@@ -161,6 +162,10 @@ make test -C %{_target_platform}
 %{_bindir}/image_to_j2k
 %{_bindir}/j2k_dump
 %{_bindir}/j2k_to_image
+%{_bindir}/extract_j2k_from_mj2
+%{_bindir}/frames_to_mj2
+%{_bindir}/mj2_to_frames
+%{_bindir}/wrap_j2k_in_mj2
 %{_mandir}/man1/*image_to_j2k.1*
 %{_mandir}/man1/*j2k_dump.1*
 %{_mandir}/man1/*j2k_to_image.1*
@@ -189,6 +194,10 @@ make test -C %{_target_platform}
 
 
 %changelog
+* Thu Sep 04 2014 Petr Hracek <phracek@redhat.com> - 1.5.1-10
+-openjpeg: missing some binaries
+Resolves: #1136713
+
 * Tue Apr 08 2014 Petr Hracek <phracek@redhat.com> -1.5.1-9
 - Apply CVE-2013-1447 openjpeg: multiple denial of service flaws
 Resolves: #1038415
